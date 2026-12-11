@@ -1,10 +1,12 @@
 FROM debian:stable-slim
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends git curl ca-certificates python3 && \
+    apt-get install -y --no-install-recommends git curl ca-certificates python3 vim nano && \
     rm -rf /var/lib/apt/lists/* && \
     useradd -m -s /bin/bash student && \
     useradd -r -s /usr/sbin/nologin gitweb
 
+    
+ENV LANG=C.UTF-8
 COPY setup_git_server.sh /tmp/setup.sh
 RUN sed -i 's/\r$//' /tmp/setup.sh && bash /tmp/setup.sh && rm /tmp/setup.sh
 
