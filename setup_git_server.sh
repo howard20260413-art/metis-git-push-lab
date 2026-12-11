@@ -2,7 +2,6 @@
 set -e
 REPO=/srv/git/team-app.git
 git init --bare --initial-branch=main "$REPO"
-git config --system --add safe.directory "$REPO"
 git config --system user.name "New Member"
 git config --system user.email "member@metis.local"
 git --git-dir="$REPO" config receive.autogc false
@@ -31,5 +30,4 @@ git push "$REPO" main
 cd /
 rm -rf "$TMP"
 
-# student 只能寫入 objects 與 refs，不能改 hooks 和設定
-chown -R student:student "$REPO/objects" "$REPO/refs"
+chown -R gitweb:gitweb "$REPO"
