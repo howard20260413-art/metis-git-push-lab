@@ -1,0 +1,21 @@
+#!/bin/bash
+set -e
+
+STATUS_FILE="/srv/git/push_state.json"
+
+while read oldrev newrev refname; do
+    branch="${refname#refs/heads/}"
+
+    if [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
+        echo "[REJECTED] 禁止直接推送至 '$branch' 分支。請先建立 feature/<名稱> 分支後再 push。" >&2
+        exit 1
+    fi
+
+    if ! echo "$branch" | grep -Eq '^feature/[a-zA-Z0-9_-]+$'; then
+        echo "[REJECTED] 分支名稱 '$branch' 不符規範，請使用 feature/<名稱>。" >&2
+        exit 1
+    fi
+
+    printf '{"passed": true, "branch": "%s"}\n' "$branch" > "$STATUS_FILE"
+    echo "[ACCEPTED] 已接收分支 '$branch'，請回到網頁重新整理查看驗證結果。"
+done
